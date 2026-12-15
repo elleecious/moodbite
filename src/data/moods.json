@@ -1,0 +1,143 @@
+[
+  {
+    "id": "happy",
+    "name": "Happy",
+    "emoji": "🥰",
+    "description": "Feeling sunshine-y",
+    "message": "Baby, I'm in such a good mood today! I feel like having {food}. Want to make my day even better? ❤️"
+  },
+  {
+    "id": "sad",
+    "name": "Sad",
+    "emoji": "🥺",
+    "description": "Could use a little comfort",
+    "message": "Baby, I'm feeling a little sad today. 🥺 I think some {food} would make me feel better. Can you get me some, please? ❤️"
+  },
+  {
+    "id": "stressed",
+    "name": "Stressed",
+    "emoji": "😮‍💨",
+    "description": "Need a little break",
+    "message": "Baby, today has been a little stressful. I think I deserve some {food}. Can you help make my day better? 🥹"
+  },
+  {
+    "id": "tired",
+    "name": "Tired",
+    "emoji": "😴",
+    "description": "Running low on energy",
+    "message": "Baby, I'm so tired. Can I have some {food}, please? I think a yummy treat would help. 🥺"
+  },
+  {
+    "id": "craving",
+    "name": "Craving",
+    "emoji": "🤤",
+    "description": "I know what I want",
+    "message": "Baby, I'm craving {food} so much right now! 🤤 Can you get me some, please? ❤️"
+  },
+  {
+    "id": "romantic",
+    "name": "Romantic",
+    "emoji": "💗",
+    "description": "In a lovey-dovey mood",
+    "message": "Baby, I'm feeling extra romantic today. How about we share some {food} together? Just you and me. 💗"
+  },
+  {
+    "id": "chill",
+    "name": "Chill",
+    "emoji": "😎",
+    "description": "Taking it easy",
+    "message": "Baby, I'm having a chill kind of day. I think {food} would be perfect right now. Want to have some with me? 😊"
+  },
+  {
+    "id": "emotional",
+    "name": "Emotional",
+    "emoji": "🥹",
+    "description": "A little sensitive today",
+    "message": "Baby, I'm feeling a little emotional today. 🥹 I could really go for some {food} and a bit of extra love. ❤️"
+  },
+  {
+    "id": "not-well",
+    "name": "Not feeling well",
+    "emoji": "🤒",
+    "description": "Need something comforting",
+    "message": "Baby, I'm not feeling my best today. I think some {food} would be comforting. Can you please help me out? ❤️"
+  },
+  {
+    "id": "undecided",
+    "name": "Undecided",
+    "emoji": "🤔",
+    "description": "Surprise my taste buds",
+    "message": "Baby, I can't decide what to eat, but I picked {food}! What do you think? 😋"
+  },
+
+  {
+    "id": "hangry",
+    "name": "Hangry",
+    "emoji": "😤",
+    "description": "Hungry + Angry = Danger",
+    "message": "Baby, I'm getting hangry na! 😤 Before I turn into a monster, please get me some {food} ASAP! ❤️"
+  },
+  {
+    "id": "bored",
+    "name": "Bored",
+    "emoji": "🥱",
+    "description": "Need something fun to munch on",
+    "message": "Baby, I'm so bored right now. 🥱 Want to go on a quick food trip for some {food}?"
+  },
+  {
+    "id": "celebratory",
+    "name": "Celebratory",
+    "emoji": "🥳",
+    "description": "Small or big wins!",
+    "message": "Baby, we have something to celebrate today! 🥳 Let's treat ourselves to some {food}! ❤️"
+  },
+  {
+    "id": "rainy-day",
+    "name": "Rainy Day",
+    "emoji": "🌧️",
+    "description": "Cozy weather vibes",
+    "message": "Baby, this rainy weather is making me crave {food}. 🌧️ Would be so cozy to have some right now! 🥺"
+  },
+  {
+    "id": "overwhelmed",
+    "name": "Overwhelmed",
+    "emoji": "🤯",
+    "description": "Brain is at 100% capacity",
+    "message": "Baby, my brain is completely fried today. 🤯 Can we please get {food} so I don't have to think about what to eat? ❤️"
+  },
+  {
+    "id": "missing-you",
+    "name": "Missing You",
+    "emoji": "🥺",
+    "description": "Need quality time together",
+    "message": "Baby, I miss you so much today! 🥺 Can we meet up and grab some {food} together? 💗"
+  },
+  {
+    "id": "midnight-craving",
+    "name": "Midnight Craving",
+    "emoji": "🌙",
+    "description": "Late night hunger strikes",
+    "message": "Baby, it's late na pero bigla akong nagutom... 🌙 Tara, {food} tayo? 👀"
+  },
+  {
+    "id": "productive",
+    "name": "Productive",
+    "emoji": "⚡",
+    "description": "Getting things done",
+    "message": "Baby, I've been so productive today! ⚡ I need some {food} to keep my energy going. 😊"
+  },
+  {
+    "id": "lazy",
+    "name": "Lazy",
+    "emoji": "🦥",
+    "description": "Zero energy to cook or go out",
+    "message": "Baby, I'm in full couch-potato mode today. 🦥 Can we have {food} delivered? Pretty please? 🥺"
+  },
+  {
+    "id": "spicy-mood",
+    "name": "Fiery / Spicy",
+    "emoji": "🔥",
+    "description": "Feeling bold and intense",
+    "message": "Baby, I'm in the mood for something exciting today! 🔥 How about we get some {food}? 😋"
+  }
+]
