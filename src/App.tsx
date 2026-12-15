@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import moodsData from './data/moods.json';
 import foodsData from './data/foods.json';
-import { config } from './config';
 import type { Food, Mood } from './types';
 
 const moods = moodsData as Mood[];
@@ -10,32 +9,74 @@ const foods = foodsData as Food[];
 export default function App() {
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
+  const [copyStatus, setCopyStatus] = useState('');
+  const [hasCopied, setHasCopied] = useState(false);
 
   const generatedMessage = useMemo(() => {
     if (!selectedMood || !selectedFood) return '';
-    return selectedMood.message.replaceAll('{food}', selectedFood.name.toLowerCase());
+    return selectedMood.message.replace(/\{food\}/g, selectedFood.name.toLowerCase());
   }, [selectedMood, selectedFood]);
 
-  const whatsappReady = /^\d{8,15}$/.test(config.whatsappNumber);
 
   function chooseMood(mood: Mood) {
     setSelectedMood(mood);
     setSelectedFood(null);
+    setHasCopied(false);
+    setCopyStatus('');
   }
 
-  function sendToWhatsApp() {
-    if (!whatsappReady) {
-      window.alert('Please set your WhatsApp number in src/config.ts first.');
-      return;
-    }
+  function openMessenger() {
+    window.open(
+      'https://m.me/elleecious',
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
 
-    const url = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(generatedMessage)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+  async function copyMessage() {
+    if (!generatedMessage) return;
+
+    // The Clipboard API requires a secure context (HTTPS or localhost) in most browsers.
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) {
+        await navigator.clipboard.writeText(generatedMessage);
+      } else {
+        // Fallback for browsers/environments where the Clipboard API is unavailable.
+        const textArea = document.createElement('textarea');
+        textArea.value = generatedMessage;
+        textArea.setAttribute('readonly', '');
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        textArea.style.pointerEvents = 'none';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, textArea.value.length);
+
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        if (!copied) throw new Error('Browser copy command was rejected');
+      }
+
+      setHasCopied(true);
+      setCopyStatus('Message copied! You can now open Messenger. 💗');
+    } catch (error) {
+      console.error('Unable to copy MoodBite message:', error);
+      setHasCopied(false);
+      setCopyStatus(
+        window.isSecureContext
+          ? 'Your browser blocked clipboard access. Please allow clipboard permission and try again.'
+          : 'Clipboard access requires HTTPS or localhost. Open MoodBite over HTTPS, or copy the message manually.'
+      );
+    }
   }
 
   function startOver() {
     setSelectedMood(null);
     setSelectedFood(null);
+    setHasCopied(false);
+    setCopyStatus('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -107,7 +148,11 @@ export default function App() {
                 key={food.id}
                 type="button"
                 className={`food-card group rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:shadow-soft-rose focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moodbite-blush${selectedFood?.id === food.id ? ' active' : ''}`}
-                onClick={() => setSelectedFood(food)}
+                onClick={() => {
+                  setSelectedFood(food);
+                  setHasCopied(false);
+                  setCopyStatus('');
+                }}
                 aria-pressed={selectedFood?.id === food.id}
               >
                 <span className="food-emoji">{food.emoji}</span>
@@ -136,20 +181,30 @@ export default function App() {
             </div>
           </div>
 
-          <button className="whatsapp-button flex w-full max-w-[390px] items-center justify-center rounded-2xl transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200" type="button" onClick={sendToWhatsApp}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.09.55 4.13 1.6 5.93L.12 24l6.34-1.66a11.9 11.9 0 0 0 5.64 1.43h.01c6.55 0 11.88-5.33 11.89-11.88a11.82 11.82 0 0 0-3.48-8.41ZM12.11 21.75a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.52-5.23c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.03c0 5.47-4.45 9.92-9.92 9.92Zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
+          <button
+            className="mx-auto mt-3 flex w-full max-w-[390px] items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-white px-5 py-3 font-semibold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-100"
+            type="button"
+            onClick={copyMessage}
+          >
+            <span aria-hidden="true">📋</span>
+            {hasCopied ? 'Copied! Copy Again' : 'Copy Message'}
+          </button>
+          {copyStatus && <p className="send-note" role="status" aria-live="polite">{copyStatus}</p>}
+
+          <button
+            className={`mx-auto text-white mt-3 px-6 py-4 bg-sky-500 flex w-full max-w-[390px] items-center justify-center rounded-2xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200 ${hasCopied ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-not-allowed opacity-40 grayscale'}`}
+            type="button"
+            onClick={openMessenger}
+            disabled={!hasCopied}
+            aria-disabled={!hasCopied}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+              <path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.91 1.48 5.49 3.79 7.18V22l3.46-1.9c.87.24 1.8.37 2.75.37 5.52 0 10-4.15 10-9.27S17.52 2 12 2Zm1.02 12.48-2.55-2.72-4.98 2.72 5.48-5.82 2.62 2.72 4.91-2.72-5.48 5.82Z" />
             </svg>
-            Send to {config.recipientName}
+            Open Messenger
             <span className="button-arrow">↗</span>
           </button>
-          <p className="send-note">WhatsApp will open with your message ready. Just tap send! 💚</p>
-
-          {!whatsappReady && (
-            <p className="config-warning">
-              Set your WhatsApp number in <code>src/config.ts</code> before using the send button.
-            </p>
-          )}
+          <p className="send-note">{hasCopied ? 'Your message is copied! Open Messenger and paste it into your chat. 💙' : 'Copy your message first to unlock Messenger. 💗'}</p>
 
           <button className="start-over" type="button" onClick={startOver}>← Start over</button>
         </section>
