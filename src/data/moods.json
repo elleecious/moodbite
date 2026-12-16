@@ -139,5 +139,146 @@
     "emoji": "🔥",
     "description": "Feeling bold and intense",
     "message": "Baby, I'm in the mood for something exciting today! 🔥 How about we get some {food}? 😋"
+  },
+  {
+    "id": "clingy",
+    "name": "Clingy",
+    "emoji": "🥰",
+    "description": "Just want your attention",
+    "message": "Baby, I'm feeling extra clingy today. 🥺 I think some {food} and your company would make everything better. Can I have both? ❤️"
+  },
+  {
+    "id": "jealous",
+    "name": "Jealous",
+    "emoji": "🙄",
+    "description": "Need a little reassurance",
+    "message": "Baby, I think I need some extra attention today. 🙄 Maybe you can make it up to me with some {food} and lots of kisses? 😘"
+  },
+  {
+    "id": "flirty",
+    "name": "Flirty",
+    "emoji": "😏",
+    "description": "Feeling a little playful",
+    "message": "Baby, you know what's better than {food}? Sharing it with you. 😏 Sooo, when are you taking me out? ❤️"
+  },
+  {
+    "id": "sleepy",
+    "name": "Sleepy",
+    "emoji": "🥱",
+    "description": "Half asleep, still hungry",
+    "message": "Baby, I'm literally falling asleep, but I'm still craving {food}. 🥱 Can you save me from my hunger before I doze off? ❤️"
+  },
+  {
+    "id": "sick-day",
+    "name": "Sick Day",
+    "emoji": "🤧",
+    "description": "Need extra care today",
+    "message": "Baby, I'm having one of those not-so-good days. 🤧 I wish I could have some {food} and be taken care of by you. 🥺❤️"
+  },
+  {
+    "id": "homesick",
+    "name": "Homesick",
+    "emoji": "🏡",
+    "description": "Missing familiar comforts",
+    "message": "Baby, I'm feeling a little homesick today. 🥺 Some {food} would remind me of the comfort of home. Wish you were here too. ❤️"
+  },
+  {
+    "id": "adventurous",
+    "name": "Adventurous",
+    "emoji": "🧭",
+    "description": "Let's try something new",
+    "message": "Baby, let's try something different today! 🧭 I'm thinking of having {food}. Are you adventurous enough to join me? 😋"
+  },
+  {
+    "id": "rewarding-myself",
+    "name": "Treat Yourself",
+    "emoji": "💅",
+    "description": "I deserve something nice",
+    "message": "Baby, I've decided that I deserve a little reward today. 💅 And that reward is {food}. No arguments, please. HAHAHA! ❤️"
+  },
+  {
+    "id": "lonely",
+    "name": "Lonely",
+    "emoji": "🫂",
+    "description": "Could use some company",
+    "message": "Baby, I'm feeling a little lonely today. 🥺 Can we have some {food} together? I think what I really need is time with you. ❤️"
+  },
+  {
+    "id": "excited",
+    "name": "Excited",
+    "emoji": "🤩",
+    "description": "Too excited to sit still",
+    "message": "BABYYYY! I'm so excited today! 🤩 We need to celebrate this energy with some {food}! Are you in? ❤️"
+  },
+  {
+    "id": "grateful",
+    "name": "Grateful",
+    "emoji": "🥹",
+    "description": "Feeling thankful",
+    "message": "Baby, I'm feeling extra grateful today. 🥹 I just want to spend time with you and share some {food}. Little moments like these mean everything. ❤️"
+  },
+  {
+    "id": "impatient",
+    "name": "Impatient",
+    "emoji": "⏳",
+    "description": "I want my food now",
+    "message": "Baby, patience is not my strongest trait right now. 😭 I'm craving {food} and I need it in my life ASAP! HAHAHA! ❤️"
+  },
+  {
+    "id": "pouty",
+    "name": "Pouty",
+    "emoji": "😗",
+    "description": "Someone needs to cheer me up",
+    "message": "Baby, I'm pouting right now. 😗 Maybe some {food} would convince me to smile again? Just maybe. 🥺❤️"
+  },
+  {
+    "id": "adventurous-date",
+    "name": "Date Night",
+    "emoji": "🕯️",
+    "description": "Let's make tonight special",
+    "message": "Baby, how about we have a little date tonight? 🕯️ Some {food}, good conversations, and just the two of us. Sounds perfect, right? 💗"
+  },
+  {
+    "id": "self-care",
+    "name": "Self-Care",
+    "emoji": "🧖‍♀️",
+    "description": "Time to pamper myself",
+    "message": "Baby, today is all about self-care! 🧖‍♀️ I think treating myself to some {food} is part of the plan. You support this important decision, right? 😂❤️"
+  },
+  {
+    "id": "after-work",
+    "name": "After Work",
+    "emoji": "💼",
+    "description": "Finally off the clock",
+    "message": "Baby, I'm finally done with work! 💼 I think I've earned some {food} after everything today. Want to celebrate the end of my shift with me? ❤️"
+  },
+  {
+    "id": "weekend",
+    "name": "Weekend Mood",
+    "emoji": "🌴",
+    "description": "No plans, just good food",
+    "message": "Baby, it's weekend time! 🌴 No stress, no rush, just us and some delicious {food}. What do you say? 😋"
+  },
+  {
+    "id": "payday",
+    "name": "Payday",
+    "emoji": "💸",
+    "description": "Wallet is feeling generous",
+    "message": "BABY, IT'S PAYDAY! 💸 I think we should celebrate with some {food}. Let's enjoy a little treat before my wallet starts crying. HAHAHA! 😂❤️"
+  },
+  {
+    "id": "indecisive-but-hungry",
+    "name": "Hungry but Picky",
+    "emoji": "😩",
+    "description": "Hungry, but nothing sounds right",
+    "message": "Baby, I'm hungry but I don't know what I want. 😩 Actually, maybe {food} will do. Can you help me decide? 🥺"
+  },
+  {
+    "id": "just-because",
+    "name": "Just Because",
+    "emoji": "💌",
+    "description": "No reason needed",
+    "message": "Baby, I don't need a special occasion to ask for {food}. 💌 I just want something yummy and maybe a little time with you. Love you! ❤️"
   }
+
 ]

@@ -1,37 +1,386 @@
 [
-  { "id": "chicken", "name": "Chicken", "emoji": "🍗", "category": "Comfort food" },
-  { "id": "pizza", "name": "Pizza", "emoji": "🍕", "category": "Fast food" },
-  { "id": "burger", "name": "Burger", "emoji": "🍔", "category": "Fast food" },
-  { "id": "pasta", "name": "Pasta", "emoji": "🍝", "category": "Comfort food" },
-  { "id": "ramen", "name": "Ramen", "emoji": "🍜", "category": "Noodles" },
-  { "id": "sushi", "name": "Sushi", "emoji": "🍣", "category": "Japanese" },
-  { "id": "samgyupsal", "name": "Samgyupsal", "emoji": "🥓", "category": "Korean" },
-  { "id": "fries", "name": "Fries", "emoji": "🍟", "category": "Snacks" },
-  { "id": "ice-cream", "name": "Ice Cream", "emoji": "🍦", "category": "Dessert" },
-  { "id": "cake", "name": "Cake", "emoji": "🍰", "category": "Dessert" },
-  { "id": "milk-tea", "name": "Milk Tea", "emoji": "🧋", "category": "Drinks" },
-  { "id": "lugaw", "name": "Lugaw", "emoji": "🥣", "category": "Filipino comfort food" },
-  { "id": "sisig", "name": "Sisig", "emoji": "🍳", "category": "Filipino" },
-  { "id": "pancit", "name": "Pancit", "emoji": "🍝", "category": "Filipino" },
-  { "id": "donut", "name": "Donut", "emoji": "🍩", "category": "Dessert" },
-  { "id": "coffee", "name": "Coffee", "emoji": "☕", "category": "Drinks" },
-
-  { "id": "sinigang", "name": "Sinigang", "emoji": "🍲", "category": "Filipino comfort food" },
-  { "id": "silog", "name": "Silog Meal", "emoji": "🍳", "category": "Filipino" },
-  { "id": "bulalo", "name": "Bulalo", "emoji": "🍖", "category": "Filipino comfort food" },
-  { "id": "adobo", "name": "Adobo", "emoji": "🥘", "category": "Filipino" },
-  { "id": "shawarma", "name": "Shawarma", "emoji": "🌯", "category": "Snacks" },
-  { "id": "takoyaki", "name": "Takoyaki", "emoji": "🐙", "category": "Japanese" },
-  { "id": "tteokbokki", "name": "Tteokbokki", "emoji": "🌶️", "category": "Korean" },
-  { "id": "dimsum", "name": "Siomai / Dimsum", "emoji": "🥟", "category": "Snacks" },
-  { "id": "tacos", "name": "Tacos", "emoji": "🌮", "category": "Mexican" },
-  { "id": "steak", "name": "Steak", "emoji": "🥩", "category": "Fancy" },
-  { "id": "seafood", "name": "Seafood", "emoji": "🦐", "category": "Filipino" },
-  { "id": "salad", "name": "Salad", "emoji": "🥗", "category": "Healthy" },
-  { "id": "halo-halo", "name": "Halo-Halo", "emoji": "🍧", "category": "Filipino dessert" },
-  { "id": "mango-float", "name": "Mango Float", "emoji": "🥭", "category": "Dessert" },
-  { "id": "matcha", "name": "Matcha", "emoji": "🍵", "category": "Drinks" },
-  { "id": "fruit-shake", "name": "Fruit Shake", "emoji": "🥤", "category": "Drinks" },
-  { "id": "street-food", "name": "Fishball / Kwek-Kwek", "emoji": "🍢", "category": "Filipino street food" },
-  { "id": "pancakes", "name": "Pancakes / Waffles", "emoji": "🥞", "category": "Breakfast" }
+  {
+    "id": "chicken",
+    "name": "Chicken",
+    "emoji": "🍗",
+    "category": "Comfort food"
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "emoji": "🍕",
+    "category": "Fast food"
+  },
+  {
+    "id": "burger",
+    "name": "Burger",
+    "emoji": "🍔",
+    "category": "Fast food"
+  },
+  {
+    "id": "pasta",
+    "name": "Pasta",
+    "emoji": "🍝",
+    "category": "Comfort food"
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen",
+    "emoji": "🍜",
+    "category": "Noodles"
+  },
+  {
+    "id": "sushi",
+    "name": "Sushi",
+    "emoji": "🍣",
+    "category": "Japanese"
+  },
+  {
+    "id": "samgyupsal",
+    "name": "Samgyupsal",
+    "emoji": "🥓",
+    "category": "Korean"
+  },
+  {
+    "id": "fries",
+    "name": "Fries",
+    "emoji": "🍟",
+    "category": "Snacks"
+  },
+  {
+    "id": "ice-cream",
+    "name": "Ice Cream",
+    "emoji": "🍦",
+    "category": "Dessert"
+  },
+  {
+    "id": "cake",
+    "name": "Cake",
+    "emoji": "🍰",
+    "category": "Dessert"
+  },
+  {
+    "id": "milk-tea",
+    "name": "Milk Tea",
+    "emoji": "🧋",
+    "category": "Drinks"
+  },
+  {
+    "id": "lugaw",
+    "name": "Lugaw",
+    "emoji": "🥣",
+    "category": "Filipino comfort food"
+  },
+  {
+    "id": "sisig",
+    "name": "Sisig",
+    "emoji": "🍳",
+    "category": "Filipino"
+  },
+  {
+    "id": "pancit",
+    "name": "Pancit",
+    "emoji": "🍝",
+    "category": "Filipino"
+  },
+  {
+    "id": "donut",
+    "name": "Donut",
+    "emoji": "🍩",
+    "category": "Dessert"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "emoji": "☕",
+    "category": "Drinks"
+  },
+  {
+    "id": "sinigang",
+    "name": "Sinigang",
+    "emoji": "🍲",
+    "category": "Filipino comfort food"
+  },
+  {
+    "id": "silog",
+    "name": "Silog Meal",
+    "emoji": "🍳",
+    "category": "Filipino"
+  },
+  {
+    "id": "bulalo",
+    "name": "Bulalo",
+    "emoji": "🍖",
+    "category": "Filipino comfort food"
+  },
+  {
+    "id": "adobo",
+    "name": "Adobo",
+    "emoji": "🥘",
+    "category": "Filipino"
+  },
+  {
+    "id": "shawarma",
+    "name": "Shawarma",
+    "emoji": "🌯",
+    "category": "Snacks"
+  },
+  {
+    "id": "takoyaki",
+    "name": "Takoyaki",
+    "emoji": "🐙",
+    "category": "Japanese"
+  },
+  {
+    "id": "tteokbokki",
+    "name": "Tteokbokki",
+    "emoji": "🌶️",
+    "category": "Korean"
+  },
+  {
+    "id": "dimsum",
+    "name": "Siomai / Dimsum",
+    "emoji": "🥟",
+    "category": "Snacks"
+  },
+  {
+    "id": "tacos",
+    "name": "Tacos",
+    "emoji": "🌮",
+    "category": "Mexican"
+  },
+  {
+    "id": "steak",
+    "name": "Steak",
+    "emoji": "🥩",
+    "category": "Fancy"
+  },
+  {
+    "id": "seafood",
+    "name": "Seafood",
+    "emoji": "🦐",
+    "category": "Filipino"
+  },
+  {
+    "id": "salad",
+    "name": "Salad",
+    "emoji": "🥗",
+    "category": "Healthy"
+  },
+  {
+    "id": "halo-halo",
+    "name": "Halo-Halo",
+    "emoji": "🍧",
+    "category": "Filipino dessert"
+  },
+  {
+    "id": "mango-float",
+    "name": "Mango Float",
+    "emoji": "🥭",
+    "category": "Dessert"
+  },
+  {
+    "id": "matcha",
+    "name": "Matcha",
+    "emoji": "🍵",
+    "category": "Drinks"
+  },
+  {
+    "id": "fruit-shake",
+    "name": "Fruit Shake",
+    "emoji": "🥤",
+    "category": "Drinks"
+  },
+  {
+    "id": "street-food",
+    "name": "Fishball / Kwek-Kwek",
+    "emoji": "🍢",
+    "category": "Filipino street food"
+  },
+  {
+    "id": "pancakes",
+    "name": "Pancakes / Waffles",
+    "emoji": "🥞",
+    "category": "Breakfast"
+  },
+  {
+    "id": "carbonara",
+    "name": "Carbonara",
+    "emoji": "🍝",
+    "category": "Pasta"
+  },
+  {
+    "id": "lasagna",
+    "name": "Lasagna",
+    "emoji": "🧀",
+    "category": "Pasta"
+  },
+  {
+    "id": "fried-rice",
+    "name": "Fried Rice",
+    "emoji": "🍚",
+    "category": "Rice Meals"
+  },
+  {
+    "id": "chicken-wings",
+    "name": "Chicken Wings",
+    "emoji": "🍗",
+    "category": "Comfort Food"
+  },
+  {
+    "id": "bbq",
+    "name": "Pork BBQ",
+    "emoji": "🍢",
+    "category": "Filipino Street Food"
+  },
+  {
+    "id": "lechon-kawali",
+    "name": "Lechon Kawali",
+    "emoji": "🐷",
+    "category": "Filipino"
+  },
+  {
+    "id": "crispy-pata",
+    "name": "Crispy Pata",
+    "emoji": "🍖",
+    "category": "Filipino"
+  },
+  {
+    "id": "kare-kare",
+    "name": "Kare-Kare",
+    "emoji": "🥘",
+    "category": "Filipino"
+  },
+  {
+    "id": "sisig-rice",
+    "name": "Sisig Rice",
+    "emoji": "🍳",
+    "category": "Rice Meals"
+  },
+  {
+    "id": "chicken-inasal",
+    "name": "Chicken Inasal",
+    "emoji": "🍗",
+    "category": "Filipino"
+  },
+  {
+    "id": "tocino",
+    "name": "Tocino",
+    "emoji": "🥓",
+    "category": "Filipino Breakfast"
+  },
+  {
+    "id": "longganisa",
+    "name": "Longganisa",
+    "emoji": "🌭",
+    "category": "Filipino Breakfast"
+  },
+  {
+    "id": "champorado",
+    "name": "Champorado",
+    "emoji": "🍫",
+    "category": "Filipino Comfort Food"
+  },
+  {
+    "id": "arroz-caldo",
+    "name": "Arroz Caldo",
+    "emoji": "🥣",
+    "category": "Filipino Comfort Food"
+  },
+  {
+    "id": "goto",
+    "name": "Goto",
+    "emoji": "🥣",
+    "category": "Filipino Comfort Food"
+  },
+  {
+    "id": "pork-sinigang",
+    "name": "Pork Sinigang",
+    "emoji": "🍲",
+    "category": "Filipino"
+  },
+  {
+    "id": "chicharon",
+    "name": "Chicharon",
+    "emoji": "🐷",
+    "category": "Filipino Snacks"
+  },
+  {
+    "id": "nachos",
+    "name": "Nachos",
+    "emoji": "🧀",
+    "category": "Snacks"
+  },
+  {
+    "id": "mozzarella-sticks",
+    "name": "Mozzarella Sticks",
+    "emoji": "🧀",
+    "category": "Snacks"
+  },
+  {
+    "id": "potato-wedges",
+    "name": "Potato Wedges",
+    "emoji": "🥔",
+    "category": "Snacks"
+  },
+  {
+    "id": "crepe",
+    "name": "Crepe",
+    "emoji": "🥞",
+    "category": "Dessert"
+  },
+  {
+    "id": "cheesecake",
+    "name": "Cheesecake",
+    "emoji": "🍰",
+    "category": "Dessert"
+  },
+  {
+    "id": "brownies",
+    "name": "Brownies",
+    "emoji": "🍫",
+    "category": "Dessert"
+  },
+  {
+    "id": "cookies",
+    "name": "Cookies",
+    "emoji": "🍪",
+    "category": "Dessert"
+  },
+  {
+    "id": "churros",
+    "name": "Churros",
+    "emoji": "🍩",
+    "category": "Dessert"
+  },
+  {
+    "id": "frozen-yogurt",
+    "name": "Frozen Yogurt",
+    "emoji": "🍦",
+    "category": "Dessert"
+  },
+  {
+    "id": "leche-flan",
+    "name": "Leche Flan",
+    "emoji": "🍮",
+    "category": "Filipino Dessert"
+  },
+  {
+    "id": "buko-pandan",
+    "name": "Buko Pandan",
+    "emoji": "🥥",
+    "category": "Filipino Dessert"
+  },
+  {
+    "id": "iced-coffee",
+    "name": "Iced Coffee",
+    "emoji": "🧋",
+    "category": "Drinks"
+  },
+  {
+    "id": "fruit-tea",
+    "name": "Fruit Tea",
+    "emoji": "🍹",
+    "category": "Drinks"
+  }
 ]
