@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import moodsData from './data/moods.json';
 import foodsData from './data/foods.json';
 import type { Food, Mood } from './types';
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
 
 const moods = moodsData as Mood[];
 const foods = foodsData as Food[];
@@ -12,12 +12,33 @@ export default function App() {
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
   const [hasCopied, setHasCopied] = useState(false);
+  const foodSectionRef = useRef<HTMLElement | null>(null);
+  const messageSectionRef = useRef<HTMLElement | null>(null);
 
   const generatedMessage = useMemo(() => {
     if (!selectedMood || !selectedFood) return '';
     return selectedMood.message.replace(/\{food\}/g, selectedFood.name.toLowerCase());
   }, [selectedMood, selectedFood]);
 
+  // Automatically scroll to food selection when a mood is selected
+  useEffect(() => {
+    if (selectedMood && foodSectionRef.current) {
+      foodSectionRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [selectedMood]);
+
+  // Automatically scroll to message preview when a food is selected
+  useEffect(() => {
+    if (selectedMood && selectedFood && messageSectionRef.current) {
+      messageSectionRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  }, [selectedFood, selectedMood]);
 
   function chooseMood(mood: Mood) {
     setSelectedMood(mood);
@@ -78,7 +99,11 @@ export default function App() {
     setSelectedFood(null);
     setHasCopied(false);
     setCopyStatus('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
   }
 
   return (
@@ -131,7 +156,7 @@ export default function App() {
       </section>
 
       {selectedMood && (
-        <section className="step-section food-section">
+        <section ref={foodSectionRef} className="step-section food-section scroll-mt-6">
           <div className="section-heading">
             <div className="step-number">02</div>
             <div>
@@ -166,7 +191,7 @@ export default function App() {
       )}
 
       {selectedMood && selectedFood && (
-        <section className="message-section rounded-3xl border border-rose-100 bg-white/90 p-5 shadow-soft-rose sm:p-7">
+        <section ref={messageSectionRef} className="message-section scroll-mt-6 rounded-3xl border border-rose-100 bg-white/90 p-5 shadow-soft-rose sm:p-7">
           <div className="message-top">
             <span className="message-heart">💌</span>
             <div>
@@ -199,7 +224,7 @@ export default function App() {
             disabled={!hasCopied}
             aria-disabled={!hasCopied}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 fill-current">
               <path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.91 1.48 5.49 3.79 7.18V22l3.46-1.9c.87.24 1.8.37 2.75.37 5.52 0 10-4.15 10-9.27S17.52 2 12 2Zm1.02 12.48-2.55-2.72-4.98 2.72 5.48-5.82 2.62 2.72 4.91-2.72-5.48 5.82Z" />
             </svg>
             Open Messenger
