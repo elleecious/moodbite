@@ -27,7 +27,7 @@ export default function App() {
 
   function openMessenger() {
     window.open(
-      'https://m.me/elleecious',
+      'https://www.messenger.com/',
       '_blank',
       'noopener,noreferrer'
     );
@@ -169,8 +169,8 @@ export default function App() {
           <div className="message-top">
             <span className="message-heart">💌</span>
             <div>
-              <p className="overline">A LITTLE MESSAGE FOR YOUR BABY</p>
-              <h2>Here's what we'll tell them...</h2>
+              <p className="overline">A LITTLE MESSAGE FOR YOUR BOYFRIEND</p>
+              <h2>Here's what you want to tell your boyfriend.</h2>
             </div>
           </div>
 
