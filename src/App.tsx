@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import moodsData from './data/moods.json';
 import foodsData from './data/foods.json';
 import type { Food, Mood } from './types';
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 
 const moods = moodsData as Mood[];
 const foods = foodsData as Food[];
