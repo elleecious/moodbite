@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import moodsData from './data/moods.json';
 import foodsData from './data/foods.json';
 import type { Food, Mood } from './types';
+import { Analytics } from "@vercel/analytics/next"
 
 const moods = moodsData as Mood[];
 const foods = foodsData as Food[];
@@ -214,6 +215,7 @@ export default function App() {
         <p>Made with <span>♥</span> for someone special.</p>
         <small>MOODBITE · EVERY MOOD HAS A FLAVOR</small>
       </footer>
+      <Analytics />
     </main>
   );
 }
